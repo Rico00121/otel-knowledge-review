@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="520" viewBox="0 0 1120 520" role="img" aria-labelledby="title desc">
+  <title id="title">OpenTelemetry Collector 的接收、处理、导出管道</title>
+  <desc id="desc">Collector 的接收器把外部格式转成 OTel 数据模型，处理器加工 OTel 数据，导出器把数据发到外部系统。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #f8fafc; }
+      .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .recv { fill: #ecfeff; stroke: #0891b2; }
+      .proc { fill: #fef3c7; stroke: #d97706; }
+      .exp { fill: #ecfdf5; stroke: #059669; }
+      .title { font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+      .h { font: 700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+      .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #475569; }
+      .code { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #334155; }
+      .arrow { stroke: #334155; stroke-width: 2.2; marker-end: url(#arrow); fill: none; }
+    </style>
+  </defs>
+  <rect class="bg" width="1120" height="520"/>
+  <text class="title" x="60" y="58">Collector 内部管道：receiver -> processor -> exporter</text>
+
+  <rect class="box recv" x="70" y="150" width="240" height="220" rx="14"/>
+  <text class="h" x="106" y="190">接收器</text>
+  <text class="small" x="106" y="222">接收外部数据</text>
+  <text class="small" x="106" y="248">解析协议和格式</text>
+  <text class="small" x="106" y="274">转换成 OTel data model</text>
+  <text class="code" x="106" y="316">otlp</text>
+  <text class="code" x="106" y="340">prometheus</text>
+
+  <rect class="box proc" x="440" y="150" width="240" height="220" rx="14"/>
+  <text class="h" x="476" y="190">处理器</text>
+  <text class="small" x="476" y="222">只处理 OTel 数据</text>
+  <text class="small" x="476" y="248">加标签、过滤、batch</text>
+  <text class="small" x="476" y="274">输入和输出仍是 OTel</text>
+  <text class="code" x="476" y="316">batch</text>
+  <text class="code" x="476" y="340">filter / transform</text>
+
+  <rect class="box exp" x="810" y="150" width="240" height="220" rx="14"/>
+  <text class="h" x="846" y="190">导出器</text>
+  <text class="small" x="846" y="222">把 OTel 数据发出去</text>
+  <text class="small" x="846" y="248">转换成目标后端格式</text>
+  <text class="small" x="846" y="274">或暴露给 Prometheus</text>
+  <text class="code" x="846" y="316">prometheus</text>
+  <text class="code" x="846" y="340">remote_write / otlphttp</text>
+
+  <path class="arrow" d="M 315 260 H 428"/>
+  <text class="code" x="334" y="244">OTel 数据</text>
+  <path class="arrow" d="M 685 260 H 798"/>
+  <text class="code" x="704" y="244">OTel 数据</text>
+
+  <text class="small" x="90" y="430">记忆法：receiver 是外部世界入口，processor 是 OTel 内部处理，exporter 是外部世界出口。</text>
+</svg>

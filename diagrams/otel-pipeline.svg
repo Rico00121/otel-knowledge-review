@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="520" viewBox="0 0 1120 520" role="img" aria-labelledby="title desc">
+  <title id="title">OpenTelemetry 观测数据管道总览</title>
+  <desc id="desc">代理产生观测数据，OpenTelemetry Collector 接收和处理数据，后端负责存储，Grafana 负责展示。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <style>
+      .bg { fill: #f8fafc; }
+      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; filter: url(#shadow); }
+      .agent { fill: #ecfeff; stroke: #0891b2; }
+      .collector { fill: #fef3c7; stroke: #d97706; }
+      .backend { fill: #ecfdf5; stroke: #059669; }
+      .ui { fill: #eef2ff; stroke: #4f46e5; }
+      .title { font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+      .label { font: 700 16px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+      .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #475569; }
+      .code { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #334155; }
+      .arrow { stroke: #334155; stroke-width: 2.2; marker-end: url(#arrow); fill: none; }
+    </style>
+  </defs>
+  <rect class="bg" width="1120" height="520"/>
+  <text class="title" x="56" y="58">OpenTelemetry 在 GPU Telemetry 里的位置</text>
+  <text class="small" x="56" y="84">OTel 不是数据库；它负责统一数据模型、协议和管道。</text>
+
+  <rect class="panel agent" x="60" y="150" width="220" height="190" rx="12"/>
+  <text class="label" x="86" y="188">数据产生方</text>
+  <text class="small" x="86" y="220">l9gpu</text>
+  <text class="small" x="86" y="246">dcgm-exporter</text>
+  <text class="small" x="86" y="272">应用 SDK</text>
+  <text class="code" x="86" y="304">指标 / 日志 / 链路</text>
+
+  <rect class="panel collector" x="450" y="130" width="260" height="230" rx="12"/>
+  <text class="label" x="484" y="170">OTel Collector</text>
+  <text class="small" x="484" y="205">receiver: 接收</text>
+  <text class="small" x="484" y="231">processor: 加工</text>
+  <text class="small" x="484" y="257">exporter: 转发</text>
+  <text class="code" x="484" y="292">OTLP :4318</text>
+  <text class="code" x="484" y="318">/metrics :9464</text>
+
+  <rect class="panel backend" x="860" y="118" width="210" height="120" rx="12"/>
+  <text class="label" x="892" y="156">指标后端</text>
+  <text class="small" x="892" y="188">Prometheus</text>
+  <text class="small" x="892" y="212">VictoriaMetrics</text>
+
+  <rect class="panel ui" x="860" y="300" width="210" height="100" rx="12"/>
+  <text class="label" x="910" y="340">Grafana</text>
+  <text class="small" x="898" y="372">查询、图表、告警视图</text>
+
+  <path class="arrow" d="M 285 245 H 438"/>
+  <text class="code" x="316" y="230">OTLP 推送</text>
+  <path class="arrow" d="M 715 210 H 848"/>
+  <text class="code" x="744" y="195">导出</text>
+  <path class="arrow" d="M 965 240 V 288"/>
+  <text class="code" x="980" y="270">查询</text>
+</svg>
